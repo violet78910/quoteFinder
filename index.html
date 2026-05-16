@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Finder</title>
+  <meta name="description" content="A tool to find relevant quotes for your paper.">
+
+  <link rel="icon" href="favicon-48x48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon-16x16.png" type="image/png" sizes="16x16">
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Mammoth.js for DOCX -->
+  <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
+  <!-- PDF.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Quote Finder</h1>
+  </header>
+  <main>
+    <section class="container">
+      <h2>Paper Info</h2>
+
+      <label>Title of Paper:</label><input class="opt" id="title" type="text" placeholder="Enter the title of the paper..."/>
+
+      <label>Overall Topic:</label>
+      <textarea class="opt" id="overall" placeholder="Enter the overall topic..."></textarea>
+
+      <label>Hook:</label>
+      <textarea class="opt" id="hook" placeholder="Enter the hook..."></textarea>
+
+      <label>Background:</label>
+      <textarea class="opt" id="background" placeholder="Enter the background..."></textarea>
+
+      <label class="req">Thesis Statement:</label>
+      <textarea id="thesis" placeholder="Enter the thesis statement..."></textarea>
+
+      <label class="req">Topic Sentence:</label>
+      <textarea id="topic" placeholder="Enter the topic sentence..."></textarea>
+
+      <label>Context for Evidence:</label>
+      <textarea class="opt" id="context" placeholder="Enter the context for evidence..."></textarea>
+
+      <label>Additional Keywords:</label>
+      <textarea class="opt" id="keywords" placeholder="Enter additional keywords..."></textarea>
+
+      <label>Related Quote:</label>
+      <textarea class="opt" id="related" placeholder="Enter the related quote..."></textarea>
+    </section>
+    <section class="container">
+      <h2>Quote Source</h2>
+      <label>Source Text (or upload a file below)</label>
+      <textarea id="source" placeholder="Enter the source text..."></textarea>
+
+      <input type="file" id="fileInput" accept=".pdf,.docx,.txt" title="Upload a file"/>
+      <br><br>
+
+      <label>Number of Quotes to Show:</label>
+      <select id="quoteCount" title="Select the number of quotes to display">
+        <option>1</option>
+        <option>3</option>
+        <option selected>5</option>
+        <option>10</option>
+        <option>15</option>
+        <option>25</option>
+      </select>
+
+      <br><br>
+      <button onclick="findQuotes()">Find Quotes</button>
+    </section>
+    <section class="container" id="resultContainer">
+      <h2>Results</h2>
+      <div id="resultsError"></div>
+      <div id="resultsContent">
+        <p>
+          This tool looks at what you say your paper is about (your thesis, topic sentence, and other details) and then scans the source text for sentences that best match those ideas. It scores each sentence and shows you the top matches as suggested quotes. The colors show how strong the match is (strong, medium, or weak). You can also click any highlighted quote to copy it to your clipboard and paste it into your paper.
+        </p>
+        <div class="legend">
+          <span class="hStrong">Strong</span>
+          <span class="hMedium">Medium</span>
+          <span class="hWeak">Weak</span>
+        </div>
+
+        <h3>Quotes</h3>
+        <div id="quotes"></div>
+
+        <h3>Annotated Source</h3>
+        <div id="annotatedSource"></div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
